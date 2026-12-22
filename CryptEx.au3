@@ -8,9 +8,9 @@
 ;                  PBKDF2 key derivation, authenticated encryption (AES-GCM), a sealed blob
 ;                  format (password -> encrypted + authenticated container), sealed files and
 ;                  DPAPI protection. No external dependency, no legacy CryptoAPI.
-; Author ........: Kalilou Sagnon (Numeric1)
+; Author ........: Numeric1
 ; Link ..........: https://github.com/Numeric3
-; License .......: MIT, Copyright (c) 2026 Kalilou Sagnon. Keep this header in any copy.
+; License .......: MIT, Copyright (c) 2026 Numeric1. Keep this header in any copy.
 ; -------------------------------------------------------------------------------------------------------------------------------
 ; FUNCTION INDEX (alphabetical inside each group; the full header of each one is in the file)
 ;   Keys and passwords
@@ -76,7 +76,7 @@ Global Const $CE_SEAL_ITERATIONS = 120000
 ; Parameters ....: $iBytes - Number of bytes (>= 1).
 ; Return values .: Success: a binary of $iBytes bytes.
 ;                  Failure: Binary("") with @error = 1 (DllCall) or 2 (NTSTATUS in @extended).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Never use AutoIt's Random() for keys, salts or nonces.
 ; Related .......: _CE_Encrypt, _CE_Seal
 ; ===============================================================================================================================
@@ -96,7 +96,7 @@ EndFunc   ;==>_CE_Random
 ; Syntax ........: _CE_Equals($vA, $vB)
 ; Parameters ....: $vA, $vB - Strings or binaries.
 ; Return values .: True when equal (same length, same bytes), False otherwise.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Use it for MACs, tags and password hashes - never == on a secret.
 ; ===============================================================================================================================
 Func _CE_Equals($vA, $vB)
@@ -171,7 +171,7 @@ EndFunc   ;==>__CE_HashCore
 ;                  $sAlg  - "SHA256" (default), "SHA384", "SHA512" or "MD5" (checksums only).
 ; Return values .: Success: the digest (binary).
 ;                  Failure: Binary("") with @error = 1 (CNG) or 2 (unknown algorithm).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: MD5 and SHA1 are deliberately absent from the documented set: for
 ;                  security use SHA-256 or more.
 ; Related .......: _CE_HashHex, _CE_Hmac, _CE_HashFile
@@ -192,7 +192,7 @@ EndFunc   ;==>_CE_Hash
 ; Parameters ....: see _CE_Hash.
 ; Return values .: Success: the hex digest, e.g. "ba7816bf...".
 ;                  Failure: "" with @error from _CE_Hash.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Related .......: _CE_Hash
 ; ===============================================================================================================================
 Func _CE_HashHex($vData, $sAlg = "SHA256")
@@ -210,7 +210,7 @@ EndFunc   ;==>_CE_HashHex
 ;                  $sAlg  - Hash algorithm (see _CE_Hash).
 ; Return values .: Success: the MAC (binary).
 ;                  Failure: Binary("") with @error = 1 (CNG) or 2 (bad key).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Compare two MACs with _CE_Equals, never with ==.
 ; Related .......: _CE_Equals, _CE_DeriveKey
 ; ===============================================================================================================================
@@ -233,7 +233,7 @@ EndFunc   ;==>_CE_Hmac
 ;                  $sAlg  - Hash algorithm (see _CE_Hash).
 ; Return values .: Success: the digest (binary).
 ;                  Failure: Binary("") with @error = 1 (CNG) or 4 (cannot open the file).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: A 4 GB file costs the same memory as an empty one.
 ; Related .......: _CE_Hash
 ; ===============================================================================================================================
@@ -294,7 +294,7 @@ EndFunc   ;==>_CE_HashFile
 ;                  $iBytes     - Key length (32 = AES-256).
 ; Return values .: Success: the derived key (binary of $iBytes).
 ;                  Failure: Binary("") with @error = 1 (CNG) or 2 (bad argument).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Verified against an independent AutoIt PBKDF2 in Theoremes\T88_CryptEx.au3.
 ; Related .......: _CE_Hmac, _CE_Seal
 ; ===============================================================================================================================
@@ -329,7 +329,7 @@ EndFunc   ;==>_CE_DeriveKey
 ;                  $vKey   - Binary key of 16, 24 or 32 bytes (AES-128/192/256).
 ; Return values .: Success: nonce (12 bytes) & tag (16) & ciphertext.
 ;                  Failure: Binary("") with @error = 1 (DllCall/CNG) or 2 (bad key length).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: A fresh random nonce per call: the same plaintext never gives the
 ;                  same blob. The tag covers everything, so _CE_Decrypt rejects any
 ;                  modification.
@@ -400,7 +400,7 @@ EndFunc   ;==>_CE_Encrypt
 ; Return values .: Success: 1.
 ;                  Failure: 0 with @error = 3 (wrong key or modified blob),
 ;                  1 (DllCall/CNG) or 2 (bad key or blob length).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: $vPlain is set to Binary("") on every failure.
 ; Related .......: _CE_Encrypt
 ; ===============================================================================================================================
@@ -472,7 +472,7 @@ EndFunc   ;==>_CE_Decrypt
 ;                  $iIterations - PBKDF2 work factor.
 ; Return values .: Success: the blob "CE1" & salt(16) & iterations(4) & nonce(12) & tag(16) & ciphertext.
 ;                  Failure: Binary("") with @error from _CE_Random, _CE_DeriveKey or _CE_Encrypt.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Two seals of the same data differ (salt and nonce are fresh).
 ;                  Open it with _CE_Open, never parse it by hand.
 ; Related .......: _CE_Open, _CE_SealFile, _CE_DeriveKey
@@ -514,7 +514,7 @@ EndFunc   ;==>__CE_ToInt4
 ; Return values .: Success: 1.
 ;                  Failure: 0 with @error = 3 (wrong password or modified blob),
 ;                  4 (too short), 5 (bad magic) or 1 (CNG).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: A wrong password and a corrupted blob give the same error (3):
 ;                  the tag cannot tell them apart, and that is the point.
 ; Related .......: _CE_Seal
@@ -544,7 +544,7 @@ EndFunc   ;==>_CE_Open
 ;                  $vPassword - The password.
 ; Return values .: Success: the number of bytes written.
 ;                  Failure: 0 with @error = 4 (file) or from _CE_Seal.
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: The file is read in memory (AES-GCM one-shot): intended for
 ;                  documents and saves, not for multi-gigabyte media.
 ; Related .......: _CE_OpenFile
@@ -573,7 +573,7 @@ EndFunc   ;==>_CE_SealFile
 ;                  $vPassword - The password.
 ; Return values .: Success: the number of bytes written.
 ;                  Failure: 0 with @error = 4 (file) or from _CE_Open (3 = wrong password).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: A wrong password never creates the destination.
 ; Related .......: _CE_SealFile
 ; ===============================================================================================================================
@@ -600,7 +600,7 @@ EndFunc   ;==>_CE_OpenFile
 ; Parameters ....: $vData - String or binary.
 ; Return values .: Success: the protected blob (binary).
 ;                  Failure: Binary("") with @error = 1 (DllCall) or 2 (Win32 error in @extended).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Remarks .......: Only the same user on the same machine can unprotect it (ideal for
 ;                  stored credentials); for portable data use _CE_Seal.
 ; Related .......: _CE_UnprotectData, _CE_Seal
@@ -633,7 +633,7 @@ EndFunc   ;==>_CE_ProtectData
 ; Return values .: Success: 1.
 ;                  Failure: 0 with @error = 1 (DllCall) or 2 (Win32 error in @extended;
 ;                  the blob belongs to another user or is corrupted).
-; Author ........: Kalilou Sagnon
+; Author ........: Numeric1
 ; Related .......: _CE_ProtectData
 ; ===============================================================================================================================
 Func _CE_UnprotectData($vBlob, ByRef $vData)
